@@ -1,0 +1,5 @@
+samples=20000 features=16 classes=26 target=lettr
+train=16000 test=4000 trees=300 mtry=4 max_depth=30 min_samples=2 seed=42 threads=2
+train_accuracy=1.0000
+test_accuracy=0.9617
+train_wall_s=6.683287 predict_wall_s=0.565404 wall_s=7.248691

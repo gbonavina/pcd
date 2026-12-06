@@ -1,0 +1,5 @@
+samples=581012 features=54 classes=7 target=Cover_Type
+train=464809 test=116203 trees=50 mtry=18 max_depth=30 min_samples=2 seed=42 threads=24
+train_accuracy=0.9977
+test_accuracy=0.9599
+train_wall_s=35.896662 predict_wall_s=0.501690 wall_s=36.398351

@@ -284,3 +284,86 @@ argumentos experimentais, revisão Git, fontes, conjuntos de dados, ambiente e
 binários preservados. `--aggregate-only` usa a configuração registrada no
 manifesto e atualiza `openmp_scaling.csv`, `mpi_scaling.csv` e
 `comparison.csv` conforme as implementações da campanha.
+
+## Campanha complementar de energia OpenMP × MPI
+
+Execute `run_energy_experiments.py` com Python 3.11 ou superior **nativo do
+Windows**. O runner usa o `wsl.exe` para executar no Ubuntu 24.04 (WSL 2) os
+binários ELF preservados em `resultados_definitivos_letter/bin` e
+`resultados_definitivos_covtype/bin`. Ele confere os SHA-256 dos binários e dos
+datasets contra os manifestos originais e reaproveita seus argumentos e
+variáveis de paralelismo. O WSL precisa de Open MPI, de escopos do systemd de
+usuário e de CPUs lógicas suficientes para a seleção. Um processo mantém a
+distribuição ativa desde a preparação até o final da sessão.
+
+O plano padrão tem 168 medições válidas e quatro aquecimentos em uma sessão
+sem interrupções. São 10 blocos para Letter Recognition e dois para Covertype,
+cada um com as duas implementações em 1, 2, 4, 8, 12, 16 e 24 unidades. A ordem
+dos pares em cada bloco é embaralhada com a semente histórica `20261103` e a
+semente do algoritmo é `42`. Há um aquecimento por implementação na maior
+contagem selecionada para cada base e uma pausa de 1 s antes de cada tentativa
+medida. `--repeats N` substitui o número de blocos de cada base selecionada.
+
+De um PowerShell aberto em `RandomForest`, valide o sensor e confira os planos.
+Se o Python estiver disponível pelo alias da Microsoft Store, use
+`python3.11` no lugar de `python`.
+
+```powershell
+python .\run_energy_experiments.py --sensor-check
+python .\run_energy_experiments.py --dry-run
+python .\run_energy_experiments.py --dry-run --campaign piloto --datasets letter-recognition --units 4 --repeats 1
+python -m unittest discover -s tests -p test_energy_experiments.py
+```
+
+Execute o piloto de Letter Recognition para obter duas medições válidas e
+dois aquecimentos, cobrindo as duas implementações com quatro unidades.
+
+```powershell
+python .\run_energy_experiments.py --campaign piloto --datasets letter-recognition --units 4 --repeats 1
+python .\run_energy_experiments.py --campaign piloto --datasets letter-recognition --units 4 --repeats 1 --resume
+```
+
+Depois de avaliar o piloto, inicie ou retome a campanha definitiva.
+
+```powershell
+python .\run_energy_experiments.py --campaign definitiva
+python .\run_energy_experiments.py --campaign definitiva --resume
+```
+
+O PDH monitora `RAPL_Package0_PKG` com a GPU desativada. A energia corresponde
+ao **pacote físico da CPU** e inclui o trabalho do Windows, do WSL e de
+processos em segundo plano. Antes dos aquecimentos de cada base, inclusive na
+retomada de uma base pendente, o runner mede o repouso por cinco intervalos de
+aproximadamente 1 s. A conversão de pWh para joules é aceita quando a potência
+média derivada da energia fica a até 25% da média ponderada do contador de
+potência em mW do mesmo pacote. Essa tolerância valida a escala do contador.
+O runner verifica códigos de retorno e `CStatus` nas leituras PDH e amostra
+também durante as execuções para detectar regressões do acumulador. Leituras
+inválidas, regressões e janelas sem incremento positivo interrompem a sessão.
+
+`windows_wall_s` é a duração monotônica entre as duas coletas PDH que delimitam
+o comando `wsl.exe`, incluindo o lançamento do escopo e a finalização. A
+potência média é `cpu_j / windows_wall_s`, o EDP em J·s é
+`cpu_j * windows_wall_s` e a energia dinâmica estimada é
+`max(0, cpu_j - idle_power_w * windows_wall_s)`. A subtração do repouso produz
+uma estimativa para o pacote. Os tempos de treino, predição e distribuição MPI
+vêm da saída dos binários da própria tentativa. As acurácias de treino e teste
+são verificadas à precisão impressa pelos binários, 1,0000 e 0,9617 para Letter
+Recognition, 0,9977 e 0,9599 para Covertype.
+
+Em `resultados_energeticos/<campanha>`, `configuration.json` registra o plano
+e a origem dos artefatos. `sessions/` registra o ambiente Windows e WSL e a
+validação do repouso por sessão e base. Cada tentativa tem metadados e saídas
+individuais em `logs/`. `attempts.csv` e `warmups.csv` preservam o histórico,
+`runs.csv` contém as medições válidas e `summary.csv` agrega por base,
+implementação e número de unidades. O resumo inclui tamanho da amostra, média,
+mediana, desvio-padrão amostral, coeficiente de variação, mínimo e máximo. Com
+uma única observação, o desvio-padrão e o coeficiente de variação ficam em
+branco. Aquecimentos e falhas ficam fora do resumo.
+
+Uma falha de sensor, de memória disponível, de acurácia, de inicialização MPI
+ou um timeout interrompe a sessão e preserva a tentativa. Corrija a causa
+registrada no log e retome com a mesma seleção. O runner reconstrói os CSVs a
+partir dos logs, repete os aquecimentos das bases pendentes e executa apenas
+as medições ainda sem uma tentativa válida. A trava do diretório de resultados
+impede campanhas energéticas simultâneas no mesmo workspace.

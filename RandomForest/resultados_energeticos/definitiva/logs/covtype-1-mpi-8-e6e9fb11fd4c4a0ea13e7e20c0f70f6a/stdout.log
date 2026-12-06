@@ -1,0 +1,4 @@
+processes=8
+train_accuracy=0.9977
+test_accuracy=0.9599
+distribution_wall_s=24.224441 train_wall_s=68.711759 predict_wall_s=1.023765

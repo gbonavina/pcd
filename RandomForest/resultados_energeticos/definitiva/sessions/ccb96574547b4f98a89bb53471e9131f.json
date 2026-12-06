@@ -1,0 +1,100 @@
+{
+  "session": "ccb96574547b4f98a89bb53471e9131f",
+  "started_at": "2026-12-06T21:18:18.785+00:00",
+  "resume": true,
+  "baselines": {
+    "letter-recognition": {
+      "paths": {
+        "energy": "\\Medidor de Energia(RAPL_Package0_PKG)\\Energia",
+        "power": "\\Medidor de Energia(RAPL_Package0_PKG)\\Desligar"
+      },
+      "joules_per_pwh": 3.6e-09,
+      "elapsed_s": 5.009980400000131,
+      "idle_power_w": 47.33046261059202,
+      "power_counter_w": 47.33177420323599,
+      "relative_error": 2.7710616515947693e-05,
+      "samples": [
+        {
+          "dt_s": 1.000459700000647,
+          "delta_j": 50.65903600200545,
+          "power_w": 50.64185828367018
+        },
+        {
+          "dt_s": 1.0008916999995563,
+          "delta_j": 45.98143399800756,
+          "power_w": 45.936251101416644
+        },
+        {
+          "dt_s": 1.000471400000606,
+          "delta_j": 47.03203699918231,
+          "power_w": 47.012874551532796
+        },
+        {
+          "dt_s": 1.0073907999994844,
+          "delta_j": 52.64922200041474,
+          "power_w": 52.26889263006658
+        },
+        {
+          "dt_s": 1.0007667999998375,
+          "delta_j": 40.80296100239502,
+          "power_w": 40.76741181929358
+        }
+      ],
+      "measured_at": "2026-12-06T21:18:31.012+00:00"
+    }
+  },
+  "runner_sha256": "ba1c62913f1c5c2d660afee6afe413a1f453c4f26c7c6ebe83183cf877636568",
+  "sensor_sha256": "797a21d25cdd720dca4029bb101045658d2f43d305a138ef2e3956cfdb9ed816",
+  "environment": {
+    "windows": {
+      "version": "Windows-10-10.0.26300-SP0",
+      "build": "sys.getwindowsversion(major=10, minor=0, build=26300, platform=2, service_pack='')",
+      "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "logical_cpus": 24,
+      "power_plan": "GUID do Esquema de Energia: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+      "wsl_config": null
+    },
+    "wsl": {
+      "distributions": "NAME            STATE           VERSION\r\n* Ubuntu-24.04    Running         2",
+      "uname": "Linux PC-Marcelo 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo",
+      "mpirun": "mpirun (Open MPI) 4.1.6\n\nReport bugs to http://www.open-mpi.org/community/help/",
+      "uid": "1000",
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "boot_id": "868839cb-c630-4ccb-886c-6137874b4038",
+      "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  24\nOn-line CPU(s) list:                     0-23\nVendor ID:                               GenuineIntel\nModel name:                              13th Gen Intel(R) Core(TM) i7-13700K\nCPU family:                              6\nModel:                                   183\nThread(s) per core:                      2\nCore(s) per socket:                      12\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                6835.20\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               576 KiB (12 instances)\nL1i cache:                               384 KiB (12 instances)\nL2 cache:                                24 MiB (12 instances)\nL3 cache:                                30 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-23\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+      "memory": "total        used        free      shared  buff/cache   available\nMem:     16619589632   724291584 15390650368     3702784   726335488 15895298048\nSwap:     4294967296           0  4294967296",
+      "env_removed": []
+    }
+  },
+  "status": "mpi_startup_error",
+  "failed_attempt": "logs/letter-recognition-6-mpi-2-4d8adbd7563f402abc068da0971d7062/attempt.json",
+  "finished_at": "2026-12-06T21:26:33.033+00:00",
+  "valid_runs": 95
+}

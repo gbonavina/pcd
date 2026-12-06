@@ -8,12 +8,15 @@ Oferece interface programatica (EnergyMonitor) e execucao via CLI.
 """
 
 import ctypes
+import math
 import os
 import subprocess
 import sys
 import time
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
+
+JOULES_PER_PWH = 3.6e-9
 
 
 @dataclass
@@ -103,7 +106,7 @@ class EnergyMonitor:
         if ret == 0:
             # O contador PDH acumula picowatt-hora (1 pWh = 3,6e-9 J), conferido
             # contra o contador de potencia (mW) do mesmo conjunto.
-            return val.doubleValue * 3.6e-9
+            return val.doubleValue * JOULES_PER_PWH
         return 0.0
 
     def read_gpu_energy_joules(self) -> float:
@@ -275,6 +278,103 @@ class EnergyMonitor:
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         self.cleanup()
+
+
+class EnergyReadError(RuntimeError):
+    """The CPU package counter could not provide a usable measurement."""
+
+
+class RaplPackageMonitor(EnergyMonitor):
+    """CPU-only PDH reader that rejects failed reads and tracks counter continuity."""
+
+    def __init__(self):
+        self.paths = {}
+        self.power_counter = ctypes.c_void_p()
+        self.previous_energy_j = None
+        super().__init__(use_gpu=False)
+
+    @staticmethod
+    def check_status(operation, status):
+        if status != 0:
+            raise EnergyReadError(f"{operation}: PDH 0x{status & 0xFFFFFFFF:08X}")
+
+    def init_sensors(self):
+        if sys.platform != "win32":
+            raise EnergyReadError("RAPL via PDH requer Python nativo do Windows")
+        self.pdh = ctypes.WinDLL("pdh.dll")
+        handle = ctypes.c_void_p
+        ptr = ctypes.POINTER
+        signatures = {
+            "PdhOpenQueryW": (ctypes.c_wchar_p, ctypes.c_size_t, ptr(handle)),
+            "PdhAddCounterW": (handle, ctypes.c_wchar_p, ctypes.c_size_t, ptr(handle)),
+            "PdhAddEnglishCounterW": (handle, ctypes.c_wchar_p, ctypes.c_size_t, ptr(handle)),
+            "PdhCollectQueryData": (handle,),
+            "PdhGetFormattedCounterValue": (handle, ctypes.c_uint32, ptr(ctypes.c_uint32),
+                                            ptr(PDH_FMT_COUNTERVALUE)),
+            "PdhCloseQuery": (handle,),
+        }
+        for name, signature in signatures.items():
+            function = getattr(self.pdh, name)
+            function.argtypes = signature
+            function.restype = ctypes.c_int32
+        self.check_status("PdhOpenQueryW", self.pdh.PdhOpenQueryW(None, 0, ctypes.byref(self.h_query)))
+        try:
+            self.add_counter("energy", self.h_cpu_counter, "Energia", "Energy")
+            self.add_counter("power", self.power_counter, "Desligar", "Power")
+        except EnergyReadError:
+            self.cleanup()
+            raise
+        self.cpu_active = True
+
+    def add_counter(self, name, counter, localized, english):
+        candidates = (
+            (self.pdh.PdhAddCounterW, rf"\Medidor de Energia(RAPL_Package0_PKG)\{localized}"),
+            (self.pdh.PdhAddEnglishCounterW, rf"\Energy Meter(RAPL_Package0_PKG)\{english}"),
+        )
+        errors = []
+        for add, path in candidates:
+            status = add(self.h_query, path, 0, ctypes.byref(counter))
+            if status == 0:
+                self.paths[name] = path
+                return
+            errors.append(f"{path}: 0x{status & 0xFFFFFFFF:08X}")
+        raise EnergyReadError("PdhAddCounter: " + ", ".join(errors))
+
+    def collect(self):
+        self.check_status("PdhCollectQueryData", self.pdh.PdhCollectQueryData(self.h_query))
+        return time.perf_counter()
+
+    def formatted(self, counter, name):
+        value = PDH_FMT_COUNTERVALUE(CStatus=0xFFFFFFFF)
+        # PDH_FMT_DOUBLE | PDH_FMT_NOCAP100. Preserve the provider's scaling.
+        status = self.pdh.PdhGetFormattedCounterValue(counter, 0x8200, None, ctypes.byref(value))
+        if status != 0 or value.CStatus not in (0, 1):
+            raise EnergyReadError(f"{name}: PDH 0x{status & 0xFFFFFFFF:08X}, "
+                                  f"CStatus 0x{value.CStatus:08X}")
+        if not math.isfinite(value.doubleValue) or value.doubleValue < 0:
+            raise EnergyReadError(f"{name}: leitura inválida ({value.doubleValue})")
+        return value.doubleValue
+
+    def sample(self, include_power=False):
+        timestamp = self.collect()
+        energy = self.formatted(self.h_cpu_counter, "Energia") * JOULES_PER_PWH
+        previous = self.previous_energy_j
+        if previous is not None and energy < previous:
+            raise EnergyReadError(f"Regressão do contador RAPL ({previous:.6f} -> {energy:.6f} J), "
+                                  "possível reinicialização ou rollover")
+        self.previous_energy_j = energy
+        power = self.formatted(self.power_counter, "Potência") / 1000 if include_power else None
+        return timestamp, energy, power
+
+    def read_cpu_energy_joules(self):
+        return self.sample()[1]
+
+    def cleanup(self):
+        if self.h_query:
+            status = self.pdh.PdhCloseQuery(self.h_query)
+            self.h_query = ctypes.c_void_p()
+            self.cpu_active = False
+            self.check_status("PdhCloseQuery", status)
 
 
 def run_and_measure(cmd_list: List[str], cwd: Optional[str] = None):

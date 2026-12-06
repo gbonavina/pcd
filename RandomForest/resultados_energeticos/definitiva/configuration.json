@@ -1,0 +1,862 @@
+{
+  "protocol": 1,
+  "distribution": "Ubuntu-24.04",
+  "datasets": {
+    "letter-recognition": {
+      "data": "letter-recognition.data",
+      "trees": 300,
+      "max_depth": 30,
+      "min_samples": 2,
+      "mtry": 4,
+      "target": "0",
+      "repeats": 10,
+      "units": [
+        1,
+        2,
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "binaries": {
+        "openmp": "308245e014fdad97b22159eb8335899969188e8aabd548d1070dddb1986b9dba",
+        "mpi": "21e8d6ccdc1a20bff50c5070ba5b11c237d6581543cc5f79b24b5bfbd499579a"
+      },
+      "data_sha256": "c1ce77cd8b9f106348daa23c8458c61f2c2dc1f2a5065a5df1702f10887796ad",
+      "commands": {
+        "openmp/1": {
+          "argv": [
+            "./resultados_definitivos_letter/bin/openmp",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "1",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/2": {
+          "argv": [
+            "./resultados_definitivos_letter/bin/openmp",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "2",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/4": {
+          "argv": [
+            "./resultados_definitivos_letter/bin/openmp",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "4",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/8": {
+          "argv": [
+            "./resultados_definitivos_letter/bin/openmp",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "8",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/12": {
+          "argv": [
+            "./resultados_definitivos_letter/bin/openmp",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "12",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/16": {
+          "argv": [
+            "./resultados_definitivos_letter/bin/openmp",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "16",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/24": {
+          "argv": [
+            "./resultados_definitivos_letter/bin/openmp",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "24",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "mpi/1": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "1",
+            "./resultados_definitivos_letter/bin/mpi",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/2": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "2",
+            "./resultados_definitivos_letter/bin/mpi",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/4": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "4",
+            "./resultados_definitivos_letter/bin/mpi",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/8": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "8",
+            "./resultados_definitivos_letter/bin/mpi",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/12": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "12",
+            "./resultados_definitivos_letter/bin/mpi",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/16": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "16",
+            "./resultados_definitivos_letter/bin/mpi",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/24": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "24",
+            "./resultados_definitivos_letter/bin/mpi",
+            "--data",
+            "data/letter-recognition.data",
+            "--trees",
+            "300",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "4",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "0"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        }
+      },
+      "source": "resultados_definitivos_letter",
+      "source_manifest_sha256": "e0f319b0ecc635e473286130eb85a4f2c64dd0cbdf3ce26d297073bf5d8588e6",
+      "seed": 42,
+      "test_frac": 0.2,
+      "pause": 1.0,
+      "timeout": 1800.0,
+      "order_seed": 20261103,
+      "reference": [
+        1.0,
+        0.9617
+      ]
+    },
+    "covtype": {
+      "data": "covtype.csv",
+      "trees": 50,
+      "max_depth": 30,
+      "min_samples": 2,
+      "mtry": 18,
+      "target": "Cover_Type",
+      "repeats": 2,
+      "units": [
+        1,
+        2,
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "binaries": {
+        "openmp": "308245e014fdad97b22159eb8335899969188e8aabd548d1070dddb1986b9dba",
+        "mpi": "21e8d6ccdc1a20bff50c5070ba5b11c237d6581543cc5f79b24b5bfbd499579a"
+      },
+      "data_sha256": "a07902ee1c9d3231c6655f23e6f75a6797d0ba26a2359f533c2c0e65d05c9bd4",
+      "commands": {
+        "openmp/1": {
+          "argv": [
+            "./resultados_definitivos_covtype/bin/openmp",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "1",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/2": {
+          "argv": [
+            "./resultados_definitivos_covtype/bin/openmp",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "2",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/4": {
+          "argv": [
+            "./resultados_definitivos_covtype/bin/openmp",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "4",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/8": {
+          "argv": [
+            "./resultados_definitivos_covtype/bin/openmp",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "8",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/12": {
+          "argv": [
+            "./resultados_definitivos_covtype/bin/openmp",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "12",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/16": {
+          "argv": [
+            "./resultados_definitivos_covtype/bin/openmp",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "16",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "openmp/24": {
+          "argv": [
+            "./resultados_definitivos_covtype/bin/openmp",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMP_NUM_THREADS": "24",
+            "OMP_DYNAMIC": "false",
+            "OMP_PROC_BIND": "false"
+          }
+        },
+        "mpi/1": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "1",
+            "./resultados_definitivos_covtype/bin/mpi",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/2": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "2",
+            "./resultados_definitivos_covtype/bin/mpi",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/4": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "4",
+            "./resultados_definitivos_covtype/bin/mpi",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/8": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "8",
+            "./resultados_definitivos_covtype/bin/mpi",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/12": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "12",
+            "./resultados_definitivos_covtype/bin/mpi",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/16": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "16",
+            "./resultados_definitivos_covtype/bin/mpi",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        },
+        "mpi/24": {
+          "argv": [
+            "mpirun",
+            "--use-hwthread-cpus",
+            "--bind-to",
+            "none",
+            "-np",
+            "24",
+            "./resultados_definitivos_covtype/bin/mpi",
+            "--data",
+            "data/covtype.csv",
+            "--trees",
+            "50",
+            "--max-depth",
+            "30",
+            "--min-samples",
+            "2",
+            "--mtry",
+            "18",
+            "--test-frac",
+            "0.2",
+            "--seed",
+            "42",
+            "--target",
+            "Cover_Type"
+          ],
+          "env": {
+            "OMPI_MCA_mca_base_param_files": "/dev/null"
+          }
+        }
+      },
+      "source": "resultados_definitivos_covtype",
+      "source_manifest_sha256": "2cfb58de72c3986f793cbcab5cffa606dbc087f399c2cb709a000ee6d8afd301",
+      "seed": 42,
+      "test_frac": 0.2,
+      "pause": 1.0,
+      "timeout": 1800.0,
+      "order_seed": 20261103,
+      "reference": [
+        0.9977,
+        0.9599
+      ]
+    }
+  }
+}
