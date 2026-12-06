@@ -1,0 +1,11 @@
+$ OMPI_MCA_mca_base_param_files=/dev/null mpirun --use-hwthread-cpus --bind-to none -np 24 /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_covtype/bin/mpi --data /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/data/covtype.csv --trees 50 --max-depth 30 --min-samples 2 --mtry 18 --test-frac 0.2 --seed 42 --target Cover_Type
+status=ok returncode=0
+Covertype memory: 15944114176 bytes available; 12571853084 bytes budgeted
+
+--- stdout ---
+processes=24
+train_accuracy=0.9977
+test_accuracy=0.9599
+distribution_wall_s=25.995052 train_wall_s=51.171121 predict_wall_s=0.660805
+
+--- stderr ---

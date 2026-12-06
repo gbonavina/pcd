@@ -1,0 +1,10 @@
+$ OMPI_MCA_mca_base_param_files=/dev/null mpirun --use-hwthread-cpus --bind-to none -np 12 /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_breast_cancer/bin/mpi --data /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/data/breast-cancer.csv --trees 300 --max-depth 6 --min-samples 5 --mtry 3 --test-frac 0.2 --seed 42 --target diagnosis
+status=ok returncode=0
+
+--- stdout ---
+processes=12
+train_accuracy=0.9934
+test_accuracy=0.9912
+distribution_wall_s=0.050898 train_wall_s=0.012067 predict_wall_s=0.000312
+
+--- stderr ---

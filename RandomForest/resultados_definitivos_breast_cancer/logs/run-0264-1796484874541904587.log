@@ -1,0 +1,11 @@
+$ OMP_NUM_THREADS=4 OMP_DYNAMIC=false OMP_PROC_BIND=false /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_breast_cancer/bin/openmp --data /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/data/breast-cancer.csv --trees 300 --max-depth 6 --min-samples 5 --mtry 3 --test-frac 0.2 --seed 42 --target diagnosis
+status=ok returncode=0
+
+--- stdout ---
+samples=569 features=30 classes=2 target=diagnosis
+train=455 test=114 trees=300 mtry=3 max_depth=6 min_samples=5 seed=42 threads=4
+train_accuracy=0.9934
+test_accuracy=0.9912
+train_wall_s=0.029038 predict_wall_s=0.000909 wall_s=0.029947
+
+--- stderr ---

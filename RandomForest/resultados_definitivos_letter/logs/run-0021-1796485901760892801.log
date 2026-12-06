@@ -1,0 +1,11 @@
+$ OMP_NUM_THREADS=1 OMP_DYNAMIC=false OMP_PROC_BIND=false /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_letter/bin/openmp --data /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/data/letter-recognition.data --trees 300 --max-depth 30 --min-samples 2 --mtry 4 --test-frac 0.2 --seed 42 --target 0
+status=ok returncode=0
+
+--- stdout ---
+samples=20000 features=16 classes=26 target=lettr
+train=16000 test=4000 trees=300 mtry=4 max_depth=30 min_samples=2 seed=42 threads=1
+train_accuracy=1.0000
+test_accuracy=0.9617
+train_wall_s=12.833377 predict_wall_s=1.239843 wall_s=14.073219
+
+--- stderr ---

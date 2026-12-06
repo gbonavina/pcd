@@ -1,0 +1,35 @@
+$ OMPI_MCA_mca_base_param_files=/dev/null mpirun --use-hwthread-cpus --bind-to none -np 24 /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_letter/bin/mpi --data /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/data/letter-recognition.data --trees 300 --max-depth 30 --min-samples 2 --mtry 4 --test-frac 0.2 --seed 42 --target 0
+status=failed returncode=1
+
+--- stdout ---
+
+--- stderr ---
+[PC-Marcelo:52322] OPAL ERROR: Unreachable in file ext3x_client.c at line 111
+[PC-Marcelo:52325] OPAL ERROR: Unreachable in file ext3x_client.c at line 111
+*** An error occurred in MPI_Init
+*** on a NULL communicator
+*** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
+***    and potentially your MPI job)
+[PC-Marcelo:52325] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+*** An error occurred in MPI_Init
+*** on a NULL communicator
+*** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
+***    and potentially your MPI job)
+[PC-Marcelo:52322] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+[PC-Marcelo:52328] OPAL ERROR: Unreachable in file ext3x_client.c at line 111
+*** An error occurred in MPI_Init
+*** on a NULL communicator
+*** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
+***    and potentially your MPI job)
+[PC-Marcelo:52328] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[20772,1],19]
+  Exit code:    1
+--------------------------------------------------------------------------

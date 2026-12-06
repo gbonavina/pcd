@@ -1,0 +1,10 @@
+$ OMPI_MCA_mca_base_param_files=/dev/null mpirun --use-hwthread-cpus --bind-to none -np 12 /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_letter/bin/mpi --data /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/data/letter-recognition.data --trees 300 --max-depth 30 --min-samples 2 --mtry 4 --test-frac 0.2 --seed 42 --target 0
+status=ok returncode=0
+
+--- stdout ---
+processes=12
+train_accuracy=1.0000
+test_accuracy=0.9617
+distribution_wall_s=0.298669 train_wall_s=1.412891 predict_wall_s=0.065603
+
+--- stderr ---

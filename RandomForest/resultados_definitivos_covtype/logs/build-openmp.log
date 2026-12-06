@@ -1,0 +1,5 @@
+make: Entering directory '/mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_covtype/build-3267ynzu/openmp'
+gcc -I../common -O2 -std=c11 -Wall -Wextra -fopenmp -c src/main.c -o src/main.o
+gcc -I../common -O2 -std=c11 -Wall -Wextra -fopenmp -c ../common/rf.c -o rf.o
+gcc  -o rf src/main.o rf.o -lm -fopenmp
+make: Leaving directory '/mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_covtype/build-3267ynzu/openmp'

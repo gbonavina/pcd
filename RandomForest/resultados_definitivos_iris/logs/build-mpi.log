@@ -1,0 +1,5 @@
+make: Entering directory '/mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_iris/build-9rm9sii9/mpi'
+mpicc -I../common -O2 -std=c11 -Wall -Wextra -c src/main.c -o src/main.o
+mpicc -I../common -O2 -std=c11 -Wall -Wextra -c ../common/rf.c -o rf.o
+mpicc  -o rf src/main.o rf.o -lm
+make: Leaving directory '/mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_iris/build-9rm9sii9/mpi'

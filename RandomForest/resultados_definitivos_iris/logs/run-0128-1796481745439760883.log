@@ -1,0 +1,11 @@
+$ OMP_NUM_THREADS=8 OMP_DYNAMIC=false OMP_PROC_BIND=false /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_iris/bin/openmp --data /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/data/iris.csv --trees 300 --max-depth 12 --min-samples 5 --mtry 2 --test-frac 0.2 --seed 42
+status=ok returncode=0
+
+--- stdout ---
+samples=150 features=4 classes=3 target=class
+train=120 test=30 trees=300 mtry=2 max_depth=12 min_samples=5 seed=42 threads=8
+train_accuracy=1.0000
+test_accuracy=0.9333
+train_wall_s=0.001775 predict_wall_s=0.000111 wall_s=0.001886
+
+--- stderr ---

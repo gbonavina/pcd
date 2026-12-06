@@ -1,0 +1,3 @@
+run_index,implementation,dataset,units,block,pos_in_block,order_seed,seed,start_time,trees,max_depth,min_samples,mtry,target,test_frac,train_accuracy,test_accuracy,train_wall_s,predict_wall_s,external_wall_s,distribution_wall_s,memory_peak_bytes,returncode,status,log
+0,openmp,covtype,24,-1,-1,20261103,42,2026-12-05T18:44:59.086+00:00,50,30,2,18,Cover_Type,0.2,0.9977,0.9599,35.373484,0.501840,56.832953311,,1942794240,0,ok,logs/warmup-0000-1796496299086044833.log
+1,mpi,covtype,24,-1,-1,20261103,42,2026-12-05T18:45:55.986+00:00,50,30,2,18,Cover_Type,0.2,0.9977,0.9599,53.978292,0.972708,104.260196986,30.709983,7843909632,0,ok,logs/warmup-0001-1796496355986708241.log

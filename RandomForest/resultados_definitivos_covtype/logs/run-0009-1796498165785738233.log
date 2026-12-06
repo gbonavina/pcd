@@ -1,0 +1,11 @@
+$ OMP_NUM_THREADS=16 OMP_DYNAMIC=false OMP_PROC_BIND=false /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/resultados_definitivos_covtype/bin/openmp --data /mnt/c/Users/ohnom/OneDrive/Desktop/pcd/RandomForest/data/covtype.csv --trees 50 --max-depth 30 --min-samples 2 --mtry 18 --test-frac 0.2 --seed 42 --target Cover_Type
+status=ok returncode=0
+
+--- stdout ---
+samples=581012 features=54 classes=7 target=Cover_Type
+train=464809 test=116203 trees=50 mtry=18 max_depth=30 min_samples=2 seed=42 threads=16
+train_accuracy=0.9977
+test_accuracy=0.9599
+train_wall_s=43.127115 predict_wall_s=0.611144 wall_s=43.738259
+
+--- stderr ---
